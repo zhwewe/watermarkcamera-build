@@ -1,0 +1,24 @@
+name: Build WatermarkCamera IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate Xcode project
+        run: python3 generate_project.py
+
+      - name: Build IPA
+        run: bash build.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: WatermarkCamera-IPA
+          path: IPA/WatermarkCamera.ipa
+          if-no-files-found: error
